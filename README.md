@@ -43,9 +43,13 @@ git clone <your-repo-url>
 cd github-issue-analyzer
 ```
 
+---
+
 ### 3. Install Dependencies
 
 npm install
+
+---
 
 #### 4. Configure environment variables
 
@@ -57,6 +61,8 @@ GITHUB_TOKEN=your_github_token # optional but recommended
 
 The GitHub token is optional but helps avoid GitHub API rate limits.
 
+---
+
 ### 5. Start the server
 
 node src/server.js
@@ -64,6 +70,8 @@ node src/server.js
 You should see:
 
 Server running on port 3000
+
+---
 
 ### 6. API Endpoints
 
@@ -93,6 +101,8 @@ Only open issues are fetched
 
 Issues are cached locally for reuse
 
+---
+
 ### POST/analyze
 
 Analyzes cached issues using a natural-language prompt and an LLM.
@@ -109,6 +119,8 @@ Response
 {
 "analysis": "<LLM-generated analysis>"
 }
+
+---
 
 ### 7. Local Storage Choice
 
@@ -132,6 +144,8 @@ JSON file storage becomes harder to manage as data grows
 
 SQLite offers a good balance between simplicity and reliability for this use case.
 
+---
+
 ### 8.Edge Cases Handled
 
 Repo not scanned yet
@@ -146,6 +160,8 @@ Errors from the LLM API are caught and returned as a server error without crashi
 Pull Requests
 Pull requests are explicitly filtered out from GitHub issue results.
 
+---
+
 ### 9. Context Size Consideration
 
 The service is designed with LLM context limits in mind:
@@ -155,6 +171,8 @@ Only open issues are included
 For large repositories, issues could be chunked and summarized in batches before producing a final analysis
 
 For this implementation and demo, the selected repository fits comfortably within LLM context limits.
+
+---
 
 ### 10.Prompts Used During Development
 
@@ -168,6 +186,8 @@ Prompts for Architecture & Design
 
 “How should I structure an Express app for clean separation of concerns?”
 
+---
+
 ### 11.Prompts for Implementation & Debugging
 
 “How do I filter pull requests from GitHub issues API results?”
@@ -177,6 +197,8 @@ Prompts for Architecture & Design
 “How should SQLite be initialized safely in a Node.js app?”
 
 “What edge cases should be handled when calling an LLM API?”
+
+---
 
 ### 12.Prompt Used for LLM Analysis (inside /analyze)
 
@@ -191,3 +213,5 @@ GitHub issues:
 Respond with clear insights and priorities.
 
 This prompt was designed to encourage structured, natural-language analysis rather than keyword classification.
+
+---
